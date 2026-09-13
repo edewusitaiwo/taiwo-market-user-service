@@ -1,0 +1,50 @@
+[
+  {
+    "name": "John Carter",
+    "avatar": "https://i.pravatar.cc/150?img=1",
+    "email": "john.carter@example.com",
+    "password": "Password123!",
+    "passwordConfirm": "Password123!",
+    "role": "customer"
+  },
+  {
+    "name": "Sarah Williams",
+    "avatar": "https://i.pravatar.cc/150?img=2",
+    "email": "sarah.williams@example.com",
+    "password": "Password123!",
+    "passwordConfirm": "Password123!",
+    "role": "customer"
+  },
+  {
+    "name": "Michael Brown",
+    "avatar": "https://i.pravatar.cc/150?img=3",
+    "email": "michael.brown@example.com",
+    "password": "Password123!",
+    "passwordConfirm": "Password123!",
+    "role": "customer"
+  },
+  {
+    "name": "Emily Davis",
+    "avatar": "https://i.pravatar.cc/150?img=4",
+    "email": "emily.davis@example.com",
+    "password": "Password123!",
+    "passwordConfirm": "Password123!",
+    "role": "customer"
+  },
+  {
+    "name": "Daniel Wilson",
+    "avatar": "https://i.pravatar.cc/150?img=5",
+    "email": "daniel.wilson@example.com",
+    "password": "Password123!",
+    "passwordConfirm": "Password123!",
+    "role": "customer"
+  },
+  {
+    "name": "Admin User",
+    "avatar": "https://i.pravatar.cc/150?img=12",
+    "email": "admin@example.com",
+    "password": "AdminPassword123!",
+    "passwordConfirm": "AdminPassword123!",
+    "role": "admin"
+  }
+]
