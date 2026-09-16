@@ -28,12 +28,14 @@ const app = express();
 //   }),
 // );
 
-app.use(
-  cors({
-    origin: ['http://localhost:5173', 'http://localhost:5174'],
-    credentials: true,
-  }),
-);
+// app.use(
+//   cors({
+//     origin: ['http://localhost:5173', 'http://localhost:5174'],
+//     credentials: true,
+//   }),
+// );
+
+app.use(cors());
 
 app.use('/image', express.static(path.join(process.cwd(), 'image')));
 app.use(express.json());
