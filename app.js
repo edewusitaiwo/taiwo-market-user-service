@@ -23,8 +23,12 @@ app.use(
       }
     },
     credentials: true,
+    methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS', 'PUT'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
   }),
 );
+
+app.options(/.*/, cors());
 
 app.use('/image', express.static(path.join(process.cwd(), 'image')));
 app.use(express.json());
