@@ -3,13 +3,30 @@ import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 import morgan from 'morgan';
 import compression from 'compression';
-
 import userRouter from './routes.js';
 import globalErrorHandler from './errorController.js';
 import path from 'path';
 import cors from 'cors';
 
 const app = express();
+
+const allowedOrigins = [
+  'http://localhost:5174'
+  'http://localhost:5173', 
+];
+
+app.use(
+  cors({
+    origin: function (origin, callback) {
+      if (!origin || allowedOrigins.indexOf(origin) !== -1) {
+        callback(null, true);
+      } else {
+        callback(new Error('Not allowed by CORS'));
+      }
+    },
+    credentials: true,
+  }),
+);
 
 app.use('/image', express.static(path.join(process.cwd(), 'image')));
 app.use(express.json());
