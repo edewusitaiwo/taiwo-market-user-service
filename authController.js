@@ -126,6 +126,17 @@ export const login = catchAsync(async (req, res, next) => {
   });
 });
 
+export const logout = (req, res) => {
+  res.cookie('my_auth_token', 'loggedout', {
+    expires: new Date(Date.now() + 10 * 1000), // Expires in 10 seconds
+    httpOnly: true,
+  });
+
+  res.status(200).json({
+    status: 'success',
+  });
+};
+
 export const getMe = catchAsync(async (req, res, next) => {
   const user = await User.findById(req.user.id);
 

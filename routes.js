@@ -11,6 +11,7 @@ import {
   resetPassword,
   getMe,
   updatePassword,
+  logout,
 } from './authController.js';
 import { deleteUser, getUser, getUsers, updateUser } from './userController.js';
 import { getUserDashboardStats, getMonthlyUsers } from './stats/stats.js';
@@ -23,6 +24,7 @@ const router = express.Router();
 router.route('/').post(upload.single('avatar'), signup).get(protect, getUsers);
 
 router.route('/login').post(login);
+router.route('/logout').post(logout);
 
 router.route('/me').get(protect, getMe);
 
