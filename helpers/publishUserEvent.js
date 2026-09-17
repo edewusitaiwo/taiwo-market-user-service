@@ -12,7 +12,7 @@ export const publishUserEvent = (routingKey, data) => {
     routingKey,
     Buffer.from(
       JSON.stringify({
-        user: data.user,
+        user: data.user || data._id,
         name: data.name,
         email: data.email,
         resetURL: data.resetURL,
