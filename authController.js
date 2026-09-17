@@ -85,8 +85,6 @@ export const signup = catchAsync(async (req, res, next) => {
 
   const user = await User.create(userData);
 
-  console.log(user);
-
   const token = signToken(user);
 
   publishUserEvent('auth.welcome', user);
