@@ -15,9 +15,7 @@ const signToken = (user, id) => {
 };
 
 const cookieOptions = {
-  expires: new Date(
-    Date.now() + process.env.JWT_COOKIE_EXPIRES_IN * 24 * 60 * 60 * 1000,
-  ),
+  maxAge: Number(process.env.JWT_COOKIE_EXPIRES_IN || 90) * 24 * 60 * 60 * 1000,
   httpOnly: true,
   secure: true, // Required for HTTPS on Render
   sameSite: 'none', // Required so separate Render frontend/backend domains can share the cookie
