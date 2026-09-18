@@ -99,7 +99,7 @@ export const signup = catchAsync(async (req, res, next) => {
 
   const token = signToken(user);
 
-  res.cookie('jwt', token, cookieOptions);
+  res.cookie('my_auth_token', token, cookieOptions);
 
   publishUserEvent('auth.welcome', user);
 
@@ -131,7 +131,7 @@ export const login = catchAsync(async (req, res, next) => {
 
   const token = signToken(user);
 
-  res.cookie('jwt', token, cookieOptions);
+  res.cookie('my_auth_token', token, cookieOptions);
 
   res.status(200).json({
     status: 'success',
