@@ -7,10 +7,16 @@ import userRouter from './routes.js';
 import globalErrorHandler from './errorController.js';
 import path from 'path';
 import cors from 'cors';
+import cookieParser from 'cookie-parser';
 
 const app = express();
 
-const allowedOrigins = ['http://localhost:5173', 'https://taiwo-market-store.onrender.com'];
+app.use(cookieParser());
+
+const allowedOrigins = [
+  'http://localhost:5173',
+  'https://taiwo-market-store.onrender.com',
+];
 
 app.use(
   cors({
