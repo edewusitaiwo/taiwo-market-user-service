@@ -14,6 +14,22 @@ const signToken = (user, id) => {
   });
 };
 
+const cookieOptions = {
+  expires: new Date(
+    Date.now() + process.env.JWT_EXPIRES_IN * 24 * 60 * 60 * 1000,
+  ),
+  httpOnly: true,
+  secure: true, // Required for HTTPS on Render
+  sameSite: 'none', // Required so separate Render frontend/backend domains can share the cookie
+};
+
+// If you are in production, secure must be true
+if (process.env.NODE_ENV === 'production') {
+  cookieOptions.secure = true;
+}
+
+res.cookie('jwt', token, cookieOptions);
+
 export const uploadToCloudinary = (file) => {
   return new Promise((resolve, reject) => {
     const stream = cloudinary.uploader.upload_stream(
