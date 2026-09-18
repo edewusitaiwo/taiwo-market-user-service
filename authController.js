@@ -14,18 +14,6 @@ const signToken = (user, id) => {
   });
 };
 
-const cookieOptions = {
-  maxAge: Number(process.env.JWT_COOKIE_EXPIRES_IN || 90) * 24 * 60 * 60 * 1000,
-  httpOnly: true,
-  secure: true, // Required for HTTPS on Render
-  sameSite: 'none', // Required so separate Render frontend/backend domains can share the cookie
-};
-
-// If you are in production, secure must be true
-if (process.env.NODE_ENV === 'production') {
-  cookieOptions.secure = true;
-}
-
 export const uploadToCloudinary = (file) => {
   return new Promise((resolve, reject) => {
     const stream = cloudinary.uploader.upload_stream(
@@ -99,8 +87,6 @@ export const signup = catchAsync(async (req, res, next) => {
 
   const token = signToken(user);
 
-  res.cookie('my_auth_token', token, cookieOptions);
-
   publishUserEvent('auth.welcome', user);
 
   res.status(201).json({
@@ -131,8 +117,6 @@ export const login = catchAsync(async (req, res, next) => {
 
   const token = signToken(user);
 
-  res.cookie('my_auth_token', token, cookieOptions);
-
   res.status(200).json({
     status: 'success',
     token,
@@ -143,13 +127,9 @@ export const login = catchAsync(async (req, res, next) => {
 });
 
 export const logout = (req, res) => {
-  res.cookie('my_auth_token', 'loggedout', {
-    expires: new Date(Date.now() + 10 * 1000), // Expires in 10 seconds
-    httpOnly: true,
-  });
-
   res.status(200).json({
     status: 'success',
+    message: 'Logged out successfully',
   });
 };
 

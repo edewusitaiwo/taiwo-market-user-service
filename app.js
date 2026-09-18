@@ -13,8 +13,6 @@ const app = express();
 
 app.use(cookieParser());
 
-app.enable('trust proxy');
-
 const allowedOrigins = [
   'http://localhost:5173',
   'https://taiwo-market-store.onrender.com',
