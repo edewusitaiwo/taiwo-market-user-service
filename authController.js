@@ -28,8 +28,6 @@ if (process.env.NODE_ENV === 'production') {
   cookieOptions.secure = true;
 }
 
-res.cookie('jwt', token, cookieOptions);
-
 export const uploadToCloudinary = (file) => {
   return new Promise((resolve, reject) => {
     const stream = cloudinary.uploader.upload_stream(
@@ -103,6 +101,8 @@ export const signup = catchAsync(async (req, res, next) => {
 
   const token = signToken(user);
 
+  res.cookie('jwt', token, cookieOptions);
+
   publishUserEvent('auth.welcome', user);
 
   res.status(201).json({
@@ -132,6 +132,8 @@ export const login = catchAsync(async (req, res, next) => {
   }
 
   const token = signToken(user);
+
+  res.cookie('jwt', token, cookieOptions);
 
   res.status(200).json({
     status: 'success',
