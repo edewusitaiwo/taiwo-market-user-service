@@ -24,9 +24,10 @@ const router = express.Router();
 router.route('/').post(upload.single('avatar'), signup).get(protect, getUsers);
 
 router.route('/login').post(login);
-router.route('/logout').post(logout);
 
 router.route('/me').get(protect, getMe);
+
+router.route('/logout').post(logout);
 
 router.route('/update-me').patch(protect, upload.single('avatar'), updateMe);
 

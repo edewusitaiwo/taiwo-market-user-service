@@ -13,10 +13,7 @@ const app = express();
 
 app.use(cookieParser());
 
-const allowedOrigins = [
-  'http://localhost:5173',
-  'https://taiwo-market-store.onrender.com',
-];
+const allowedOrigins = ['http://localhost:5173', 'http://localhost:5174'];
 
 app.use(
   cors({
