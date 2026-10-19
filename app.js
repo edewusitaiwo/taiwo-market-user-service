@@ -14,7 +14,10 @@ const app = express();
 
 app.use(cookieParser());
 
-const allowedOrigins = ['http://localhost:5173', `${process.env.FRONTEND_URL}`];
+const allowedOrigins = [
+  `${process.env.ADMIN_FRONTEND_URL}`,
+  `${process.env.FRONTEND_URL}`,
+];
 
 app.use(
   cors({
@@ -40,12 +43,6 @@ app.use(morgan('dev'));
 app.use(compression());
 
 app.use('/api/v1/users', userRouter);
-
-// const limiter = rateLimit({
-//   windowMs: 15 * 60 * 1000,
-//   max: 100,
-// });
-// app.use(limiter);
 
 app.use(globalErrorHandler);
 
