@@ -41,11 +41,11 @@ app.use(compression());
 
 app.use('/api/v1/users', userRouter);
 
-const limiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 100,
-});
-app.use(limiter);
+// const limiter = rateLimit({
+//   windowMs: 15 * 60 * 1000,
+//   max: 100,
+// });
+// app.use(limiter);
 
 app.use(globalErrorHandler);
 
