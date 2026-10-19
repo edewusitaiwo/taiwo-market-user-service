@@ -30,6 +30,8 @@ app.use(
   }),
 );
 
+app.options('/*path', cors());
+
 app.use('/image', express.static(path.join(process.cwd(), 'image')));
 app.use(express.json());
 app.use(express.json());
